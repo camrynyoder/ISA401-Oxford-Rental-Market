@@ -1,0 +1,122 @@
+---
+title: "City of Oxford Rental Report"
+author: "Camryn Yoder, Lindsey Carothers & Amelia Hopkins"
+date: "2026-11-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Source
+
+City of Oxford Community Development, Rental Unit Report (Nov 2, 2026).
+Official municipal record of every permitted rental unit in Oxford.
+Columns: Unit Address | Structure Address | Last Issued | Maximum Occupancy.
+One row per unit; multi-unit buildings share a Structure Address.
+
+```{r download}
+pdf_url = "https://www.cityofoxford.org/Documents/Departments/Community%20Development/Reports/Rental%20Units/Rental%20Unit%20Reports%202026/2026_11_02%20-%20Rental%20Unit%20Report.pdf"
+pdf_path = "data/oxford_rental_units_2026_11.pdf"
+
+if (!file.exists(pdf_path)) {
+  utils::download.file(pdf_url, destfile = pdf_path, mode = "wb")
+}
+```
+
+## Read the PDF text
+
+`pdf_text()` returns one string per page. Splitting on new lines gives one
+string per line of the report.
+
+```{r read}
+install.packages("pdftools")
+pages = pdftools::pdf_text(pdf_path)
+length(pages)
+
+lines = pages |>
+  stringr::str_split("\n") |>
+  unlist() |>
+  stringr::str_squish()
+
+head(lines, 20)
+```
+
+## Keep only data rows
+
+Every data row ends in a date (Last Issued) and a number (Maximum Occupancy),
+so we use that pattern to drop the cover page, header rows, and "- Page N -".
+
+```{r parse}
+row_pattern = "^(.+) (\\d{1,2}/\\d{1,2}/\\d{4}) (\\d+)$"
+
+units_raw = tibble::tibble(line = lines) |>
+  dplyr::filter(stringr::str_detect(line, row_pattern))
+
+parts = stringr::str_match(units_raw$line, row_pattern)
+
+units_raw = units_raw |>
+  dplyr::mutate(
+    addresses     = parts[, 2],
+    last_issued   = lubridate::mdy(parts[, 3]),
+    max_occupancy = as.numeric(parts[, 4])
+  )
+
+nrow(units_raw)
+```
+
+```{r split}
+split_pattern = "^(\\d+[A-Za-z]? .+?) (\\d+[A-Za-z]?(-\\d+[A-Za-z]?)? .+)$"
+unit_pattern  = "^\\d+[A-Za-z]? .+?\\b(St|Ave|Dr|Cir|Rd|Ln|Ct|Blvd|Way|Pl|Ter|Pkwy|Trl|Hwy|Row|Sq)\\b( Unit \\S+)?"
+
+units = units_raw |>
+  dplyr::mutate(
+    unit_address      = stringr::str_match(addresses, split_pattern)[, 2],
+    structure_address = stringr::str_match(addresses, split_pattern)[, 3],
+    split_ok          = !is.na(unit_address),
+    # 221 rows have a cut-off structure address in the PDF: keep the unit address only
+    unit_address      = dplyr::if_else(split_ok, unit_address,
+                                       stringr::str_extract(addresses, unit_pattern)),
+    address_key       = addresses |>
+      stringr::str_to_lower() |>
+      stringr::str_extract("^[0-9]+ ([nsew] )?[a-z]+")
+  ) |>
+  dplyr::select(unit_address, structure_address, split_ok,
+                last_issued, max_occupancy, address_key)
+
+# checks
+sum(!units$split_ok)
+sum(is.na(units$unit_address))
+sum(is.na(units$address_key))
+```
+
+## Summaries for the dashboard
+
+```{r summary}
+# size of the whole Oxford rental market
+market_summary = units |>
+  dplyr::summarise(
+    rental_units      = dplyr::n(),
+    rental_structures = dplyr::n_distinct(structure_address),
+    total_occupancy   = sum(max_occupancy, na.rm = TRUE)
+  )
+market_summary
+
+# how many units allow 5+ residents (HUD has no benchmark above 4 BR)
+occupancy_mix = units |>
+  dplyr::count(max_occupancy) |>
+  dplyr::mutate(pct = n / sum(n))
+occupancy_mix
+
+pct_5_plus = units |>
+  dplyr::summarise(pct_5_plus = mean(max_occupancy >= 5, na.rm = TRUE))
+pct_5_plus
+```
+
+## Save
+
+```{r save}
+readr::write_csv(units, "data/oxford_rental_units.csv")
+readr::write_csv(occupancy_mix, "data/oxford_occupancy_mix.csv")
+```

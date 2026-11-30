@@ -1,0 +1,195 @@
+---
+title: "Project Final"
+author: "Camryn Yoder"
+date: "2026-11-30"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Inputs
+
+```{r load}
+listings = readr::read_csv("data/listings_joined.csv", show_col_types = FALSE)
+units    = readr::read_csv("data/oxford_rental_units.csv", show_col_types = FALSE)
+hud      = readr::read_csv("data/hud_fmr_45056.csv", show_col_types = FALSE)
+
+# check the LLM labels before converting prices
+listings |> dplyr::count(price_basis)
+listings |> dplyr::count(price_period)
+```
+
+## Benchmarks
+
+* HUD FMR 4BR for ZIP 45056 = $2,050. HUD's rule for 5+ bedrooms: add 15% of
+  the 4BR FMR for each extra bedroom.
+* Miami on-campus housing (2027 cohort): $11,076 per year.
+
+```{r benchmarks}
+fmr_4br         = 2050
+dorm_per_year   = 11076
+```
+
+## Build the final dataset
+
+Assumptions (stated in README):
+
+* Semester prices: 2 semesters = 1 year, spread over 12 months.
+* Per-person prices: multiplied by bedrooms to get the whole-unit rent.
+* HUD FMR includes utilities, so required extra monthly fees are added to rent.
+
+```{r final}
+final = listings |>
+  dplyr::filter(keep) |>
+  dplyr::left_join(
+    units |>
+      dplyr::distinct(address_key, .keep_all = TRUE) |>
+      dplyr::select(address_key, max_occupancy),
+    by = c("addr_key" = "address_key")
+  ) |>
+  dplyr::mutate(
+    # fill missing property type with the LLM's label
+    property_type = dplyr::coalesce(property_type, llm_property_type),
+
+    per_person   = stringr::str_detect(stringr::str_to_lower(price_basis), "person"),
+    per_semester = stringr::str_detect(stringr::str_to_lower(price_period), "semester"),
+    per_person   = dplyr::coalesce(per_person, FALSE),
+    per_semester = dplyr::coalesce(per_semester, FALSE),
+
+    # step 1: monthly price as listed
+    rent_month = dplyr::if_else(per_semester, price * 2 / 12, price),
+
+    # step 2: whole-unit monthly rent
+    rent_unit_month = dplyr::if_else(per_person, rent_month * bedrooms, rent_month),
+
+    # step 3: add required fees (HUD FMR includes utilities)
+    rent_unit_month_all_in = rent_unit_month + dplyr::coalesce(extra_monthly_fees, 0),
+
+    # HUD benchmark, extended to 5+ bedrooms
+    fmr_final = dplyr::case_when(
+      !is.na(fmr)   ~ fmr,
+      bedrooms > 4  ~ fmr_4br * (1 + 0.15 * (bedrooms - 4)),
+      TRUE          ~ NA_real_
+    ),
+
+    # comparisons
+    hud_ratio          = rent_unit_month_all_in / fmr_final,
+    over_hud_dollars   = rent_unit_month_all_in - fmr_final,
+    rent_per_bed       = rent_unit_month_all_in / bedrooms,
+    hud_per_bed        = fmr_final / bedrooms,
+    annual_per_person  = rent_per_bed * 12,
+    vs_dorm_per_year   = annual_per_person - dorm_per_year,
+    rent_per_legal_occupant = rent_unit_month_all_in / max_occupancy,
+
+    # flags
+    flag_no_price      = is.na(price),
+    flag_no_bedrooms   = is.na(bedrooms),
+    flag_suspect_price = !is.na(hud_ratio) & hud_ratio > 2 & is.na(price_period),
+    flag_city_match    = !is.na(max_occupancy)
+  )
+```
+
+## Distance to Brick Street
+
+Straight-line (haversine) distance from each listing to Brick Street Bar
+(36 E High St, Oxford; 39.5108, -84.7411), the center of Uptown for students.
+
+```{r distance}
+brick_lat = 39.5108
+brick_lng = -84.7411
+
+haversine_miles = function(lat1, lng1, lat2, lng2) {
+  to_rad = pi / 180
+  dlat = (lat2 - lat1) * to_rad
+  dlng = (lng2 - lng1) * to_rad
+  a = sin(dlat / 2)^2 + cos(lat1 * to_rad) * cos(lat2 * to_rad) * sin(dlng / 2)^2
+  3958.8 * 2 * asin(sqrt(a))
+}
+
+final = final |>
+  dplyr::mutate(
+    miles_to_brick   = haversine_miles(lat, lng, brick_lat, brick_lng),
+    walk_min_to_brick = miles_to_brick / 3 * 60   # 3 mph walking pace
+  )
+```
+
+## Summaries
+
+```{r summaries}
+analysis = final |>
+  dplyr::filter(!flag_no_price, !flag_no_bedrooms, !flag_suspect_price)
+
+nrow(analysis)
+
+# 1. how much above HUD
+analysis |>
+  dplyr::summarise(
+    median_hud_ratio  = median(hud_ratio, na.rm = TRUE),
+    median_over_hud   = median(over_hud_dollars, na.rm = TRUE),
+    pct_above_hud     = mean(hud_ratio > 1, na.rm = TRUE)
+  )
+
+# 2. what students pay individually, by property type
+analysis |>
+  dplyr::group_by(property_type) |>
+  dplyr::summarise(
+    n                   = dplyr::n(),
+    median_rent_per_bed = median(rent_per_bed, na.rm = TRUE),
+    median_hud_per_bed  = median(hud_per_bed, na.rm = TRUE),
+    median_vs_dorm_year = median(vs_dorm_per_year, na.rm = TRUE)
+  )
+
+# 3. what explains the difference: distance and size
+analysis |>
+  dplyr::select(hud_ratio, miles_to_brick, bedrooms, bathrooms, sqft) |>
+  stats::cor(use = "pairwise.complete.obs") |>
+  round(2)
+```
+
+## Extra benchmarks and Red Brick transparency
+
+## Extra benchmarks and Red Brick transparency
+
+```{r extras}
+# Miami's own estimate of off-campus housing cost (2027 cohort COA, annual)
+miami_offcampus_per_year = 6586
+
+final = final |>
+  dplyr::mutate(vs_miami_offcampus_per_year = annual_per_person - miami_offcampus_per_year)
+
+# Red Brick: how many listings post a price?
+redbrick = readr::read_csv("data/redbrick_raw.csv", show_col_types = FALSE)
+
+redbrick_summary = redbrick |>
+  dplyr::summarise(
+    listings            = dplyr::n(),
+    with_price          = sum(!is.na(price_text) & price_text != ""),
+    pct_with_price      = with_price / listings,
+    pct_5plus_beds      = mean(as.numeric(bedrooms) >= 5, na.rm = TRUE),
+    pct_5plus_residents = mean(as.numeric(residents) >= 5, na.rm = TRUE)
+  )
+redbrick_summary
+
+readr::write_csv(redbrick_summary, "data/redbrick_summary.csv")
+```
+
+
+
+## Save for Tableau
+```{r save}
+final |>
+  dplyr::select(
+    source, name, address, company, property_type, bedrooms, bathrooms, sqft,
+    lat, lng, miles_to_brick, walk_min_to_brick, max_occupancy,
+    price, price_basis, price_period, extra_monthly_fees, utilities_included,
+    rent_unit_month_all_in, fmr_final, hud_ratio, over_hud_dollars,
+    rent_per_bed, hud_per_bed, annual_per_person, vs_dorm_per_year,
+    vs_miami_offcampus_per_year,
+    rent_per_legal_occupant,
+    flag_no_price, flag_no_bedrooms, flag_suspect_price, flag_city_match, link
+  ) |>
+  readr::write_csv("data/final_tableau.csv")
+```
