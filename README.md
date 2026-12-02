@@ -55,6 +55,7 @@ Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, home
 | 9 | `LLM Extract.Rmd` | llm_fields.csv |
 | 10 | `Validate.Rmd` | listings_joined.csv, validation_table.csv |
 | 11 | `Final Project Final.Rmd` | final_tableau.csv, redbrick_summary.csv |
+| 12 | Hand-entered listings (Google Sheet, Houses + Apartments tabs) | oxford_rentals_combined.csv (final dataset used in Tableau) |
 
 ## How to Reproduce
 
@@ -75,23 +76,27 @@ Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, home
 
 Every Rmd reads from and writes to `data/` (paths are relative to the project folder, so open `project.Rproj` first). The knitted `.html` next to each Rmd shows its output from our run. `data/oxford_rental_units_2026_11.pdf` is the copy of the City of Oxford report we used; `City of Oxford Rental Report.Rmd` downloads it again only if it is missing.
 
-## Final Dataset (`data/final_tableau.csv`)
+## Final Dataset (`data/oxford_rentals_combined.csv`)
 
-One row per rental listing (23 listings after removing duplicates; 20 with usable price and bedrooms). Key columns:
+This is the file the Tableau dashboard uses. It has one row per listing: **70 listings from 15 companies** (41 houses, 25 apartments, 4 studios).
+
+Most large Oxford companies (Elevate, Park Place, Red Brick, Oxford Real Estate, College Street) don't publish data that can be scraped, so we entered their listings by hand from their websites and by emailing the companies. Listings from Zumper, Rentler, ApartmentList, Zillow and Rent College Pads were also re-entered by hand so every row follows the same rules. The team's working copy is a Google Sheet with a Houses tab and an Apartments tab; this CSV stacks the two tabs.
 
 | Column | Meaning |
 |---|---|
-| `rent_unit_month_all_in` | Monthly rent for the whole unit, including required fees |
-| `fmr_final` | HUD Fair Market Rent for that bedroom count (5+ BR: 4BR FMR + 15% per extra bedroom, HUD's rule) |
-| `hud_ratio` | Rent ÷ HUD benchmark (1.0 = equal to HUD) |
-| `rent_per_bed`, `hud_per_bed` | Monthly rent and benchmark per bedroom |
-| `vs_dorm_per_year` | Yearly cost per student minus Miami on-campus housing |
-| `vs_miami_offcampus_per_year` | Yearly cost per student minus Miami's off-campus estimate |
-| `miles_to_brick`, `walk_min_to_brick` | Straight-line distance and walking time to Brick Street (Uptown) |
-| `max_occupancy` | Legal maximum occupancy from City of Oxford records (14 of 23 matched) |
-| `flag_*` | Data quality flags (no price, no bedrooms, suspect price, matched city record) |
+| `rent_per_occupant`, `price_period` | Price as posted, and whether it is per semester or per month |
+| `price_per_occupant_per_month` | Per-semester price × 2 ÷ 9 months, or the monthly price as posted |
+| `total_rent_per_month` | Per-person monthly rent × `max_occupancy` |
+| `average_monthly_utilities` | $130 per occupant (team estimate), added because HUD Fair Market Rent includes utilities |
+| `all_in_per_month` | Whole-unit rent + utilities |
+| `hud_total_benchmark_fixed` | HUD Fair Market Rent for ZIP 45056 by bedrooms. HUD publishes studio–4BR only; for 5+ bedrooms we used 4BR × (1 + 0.15 × extra bedrooms) |
+| `hud_ratio`, `over_hud_dollars` | All-in rent ÷ HUD benchmark, and all-in rent − HUD benchmark |
+| `vs_oncampusdorm_per_year` | Per-person monthly rent × 9 − $11,076 (Miami on-campus housing) |
+| `vs_miamioffcampusestimate_per_year` | Per-person monthly rent × 9 − $6,586 (Miami's off-campus estimate) |
+| `lat`, `lng` | Coordinates (U.S. Census geocoder or listing site) |
+| `miles_to_brick`, `walk_min_to_brick` | Straight-line (haversine) distance to Brick Street Bar (39.5108, −84.7411) and walking time at 3 mph |
 
-Conversions: semester prices × 2 ÷ 12 months; per-person prices × bedrooms; required monthly fees added because HUD Fair Market Rent includes utilities.
+The earlier scraped pipeline (steps 1–11) produced `data/final_tableau.csv`, but only 20 of its listings had usable prices, so we switched to the hand-entered dataset for the final analysis.
 
 ## Data Issues and How We Handled Them
 
@@ -100,6 +105,8 @@ Conversions: semester prices × 2 ÷ 12 months; per-person prices × bedrooms; r
 | Missing values | Listings with no price ("Contact for details") or no bedroom count | Flagged (`flag_no_price`, `flag_no_bedrooms`) and left out of rent comparisons: 23 listings → 20 usable. LLM fields a listing didn't mention are coded `"not_stated"` instead of guessed. |
 | Inconsistent formats | Prices posted per person, per semester, or per unit per month; addresses written differently across sites ("St." vs "St", unit numbers, capitalization) | Every price converted to monthly whole-unit rent (semester × 2 ÷ 12; per person × bedrooms) plus required monthly fees. Addresses standardized into `addr_key` before any join. |
 | Duplicate records | The same building listed on more than one site | Matched on `addr_key`; kept one copy from the higher-priority site and logged each dropped copy in `validation_table.csv`. |
+| Prices posted different ways | Some listings price per semester, others per month; some sites don't say whether a price is per person or for the whole unit | Converted every price to per person per month (semester × 2 ÷ 9). Posted prices treated as per person and multiplied by maximum occupancy. |
+| Prices not public | Elevate, Park Place, Red Brick and others don't post data that can be scraped | Entered listings by hand from company websites and emailed companies for missing prices. |
 | Mismatched keys | Joining listings to City of Oxford records by address | 14 of 23 listings matched; the rest keep `max_occupancy = NA` and are flagged. 221 of 4,940 city records had a cut-off building address in the PDF (`split_ok = FALSE`); their unit address was rebuilt with a street-suffix regex. |
 
 ## Validation Rules
@@ -116,17 +123,19 @@ Conversions: semester prices × 2 ÷ 12 months; per-person prices × bedrooms; r
 
 ## Findings
 
-1. **Overall:** the median listing is 5% (about $77/month) above HUD Fair Market Rent; 55% of listings are above HUD.
-2. **Per student:** apartments cost $750 per bedroom vs. HUD's $690 (5% above). Houses cost $733 per bedroom vs. HUD's $512 (43% above). HUD assumes per-bedroom rent falls in larger units, but Oxford landlords charge about the same per bedroom. Every option is still $2,000–3,300 per year cheaper per student than on-campus housing.
-3. **What explains it:** listings closer to Brick Street are somewhat pricier relative to HUD (r = −0.29), and units with more bedrooms are closer to HUD (r = −0.33). Bedrooms, bathrooms and square footage are highly correlated (0.82–0.88), so their effects can't be separated with this sample.
-4. **Transparency:** Oxford has 4,940 permitted rental units, but only 20 had comparable public prices. Red Brick posted a price on 2 of 100 listings. 43% of Red Brick's houses have 5+ bedrooms, compared with 5% of rental units citywide.
+Based on `data/oxford_rentals_combined.csv` (70 listings):
+
+1. **How far above HUD:** 97% of listings cost more than HUD Fair Market Rent. The median listing is 2.38× HUD, or $2,761 a month more for the whole unit.
+2. **What students pay:** the median is $1,105 per person per month ($9,945 for a 9-month year). 79% of listings are cheaper than Miami's $11,076 on-campus housing, but 94% cost more than Miami's $6,586 off-campus estimate (median $3,359 a year more).
+3. **What explains the gap:** the more people a unit is built for, the bigger the markup. HUD ratio correlates with max occupancy (r = 0.77), bedrooms (r = 0.73) and bathrooms (r = 0.58). Houses run 2.63× HUD, apartments 1.75× and studios 1.68×. Listings with 5+ bedrooms run 3.27× vs. 1.43× for 0–2 bedrooms. Distance to Brick Street barely matters (r = −0.17).
+4. **Companies:** among companies with several listings, Red Brick (3.22×, n = 5), Elevate (2.64×, n = 20) and Park Place (2.47×, n = 14) run highest; Oxford Real Estate is lowest (1.46×, n = 10).
 
 ## Limitations
 
-- Small sample: 20 listings with usable prices (only 3 houses).
-- Large local companies (Park Place, Elevate, Red Brick) do not post most prices, so the sample over-represents companies that list on rental websites.
-- HUD has no benchmark above 4 bedrooms; we used HUD's own +15% per bedroom rule.
-- LLM-extracted fields (price basis, period, fees) were hand-checked on a sample of 5 listings; [results].
-- City of Oxford records were matched by address; 14 of 23 listings matched. 221 of 4,940 city records had an incomplete building address in the PDF.
+- 70 listings is a sample, not every rental in Oxford. Companies that answered our emails or post prices are over-represented.
+- Listings were entered by hand, so typos are possible; we re-checked the HUD benchmark and distance columns with code.
+- Posted prices were treated as per person × max occupancy. If a listing actually posted a whole-unit price, its ratio is overstated.
+- Utilities are a $130 per occupant estimate, not actual bills.
+- HUD has no benchmark above 4 bedrooms; we used 4BR + 15% per extra bedroom.
 - On-campus housing includes utilities and furniture, so the dorm comparison is not exactly like-for-like.
-- Distance to Brick Street is straight-line, not actual walking route.
+- Distance to Brick Street is straight-line, not the actual walking route.
