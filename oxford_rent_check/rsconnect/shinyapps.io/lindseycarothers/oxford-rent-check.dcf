@@ -1,0 +1,11 @@
+name: oxford-rent-check
+title:
+username: lindseycarothers
+account: lindseycarothers
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18573643
+appGuid:
+bundleId: 12897230
+url: https://lindseycarothers.shinyapps.io/oxford-rent-check/
+version: 1
