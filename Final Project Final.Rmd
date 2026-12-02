@@ -37,7 +37,7 @@ dorm_per_year   = 11076
 
 Assumptions (stated in README):
 
-* Semester prices: 2 semesters = 1 year, spread over 12 months.
+* Semester prices: 2 semesters = 1 school year, spread over 9 months.
 * Per-person prices: multiplied by bedrooms to get the whole-unit rent.
 * HUD FMR includes utilities, so required extra monthly fees are added to rent.
 
@@ -60,7 +60,7 @@ final = listings |>
     per_semester = dplyr::coalesce(per_semester, FALSE),
 
     # step 1: monthly price as listed
-    rent_month = dplyr::if_else(per_semester, price * 2 / 12, price),
+    rent_month = dplyr::if_else(per_semester, price * 2 / 9, price),
 
     # step 2: whole-unit monthly rent
     rent_unit_month = dplyr::if_else(per_person, rent_month * bedrooms, rent_month),
@@ -80,7 +80,7 @@ final = listings |>
     over_hud_dollars   = rent_unit_month_all_in - fmr_final,
     rent_per_bed       = rent_unit_month_all_in / bedrooms,
     hud_per_bed        = fmr_final / bedrooms,
-    annual_per_person  = rent_per_bed * 12,
+       annual_per_person  = rent_per_bed * 9,
     vs_dorm_per_year   = annual_per_person - dorm_per_year,
     rent_per_legal_occupant = rent_unit_month_all_in / max_occupancy,
 

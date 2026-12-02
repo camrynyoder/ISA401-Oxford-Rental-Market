@@ -395,7 +395,8 @@ dorm_per_year   = 11076</code></pre>
 <h2>Build the final dataset</h2>
 <p>Assumptions (stated in README):</p>
 <ul>
-<li>Semester prices: 2 semesters = 1 year, spread over 12 months.</li>
+<li>Semester prices: 2 semesters = 1 school year, spread over 9
+months.</li>
 <li>Per-person prices: multiplied by bedrooms to get the whole-unit
 rent.</li>
 <li>HUD FMR includes utilities, so required extra monthly fees are added
@@ -419,7 +420,7 @@ to rent.</li>
     per_semester = dplyr::coalesce(per_semester, FALSE),
 
     # step 1: monthly price as listed
-    rent_month = dplyr::if_else(per_semester, price * 2 / 12, price),
+    rent_month = dplyr::if_else(per_semester, price * 2 / 9, price),
 
     # step 2: whole-unit monthly rent
     rent_unit_month = dplyr::if_else(per_person, rent_month * bedrooms, rent_month),
@@ -439,7 +440,7 @@ to rent.</li>
     over_hud_dollars   = rent_unit_month_all_in - fmr_final,
     rent_per_bed       = rent_unit_month_all_in / bedrooms,
     hud_per_bed        = fmr_final / bedrooms,
-    annual_per_person  = rent_per_bed * 12,
+       annual_per_person  = rent_per_bed * 9,
     vs_dorm_per_year   = annual_per_person - dorm_per_year,
     rent_per_legal_occupant = rent_unit_month_all_in / max_occupancy,
 
@@ -489,7 +490,7 @@ analysis |&gt;
 <pre><code>## # A tibble: 1 × 3
 ##   median_hud_ratio median_over_hud pct_above_hud
 ##              &lt;dbl&gt;           &lt;dbl&gt;         &lt;dbl&gt;
-## 1             1.05            76.7          0.55</code></pre>
+## 1             1.08              95          0.55</code></pre>
 <pre class="r"><code># 2. what students pay individually, by property type
 analysis |&gt;
   dplyr::group_by(property_type) |&gt;
@@ -502,20 +503,20 @@ analysis |&gt;
 <pre><code>## # A tibble: 3 × 5
 ##   property_type     n median_rent_per_bed median_hud_per_bed median_vs_dorm_year
 ##   &lt;chr&gt;         &lt;int&gt;               &lt;dbl&gt;              &lt;dbl&gt;               &lt;dbl&gt;
-## 1 Apartment        13                750                690                -2076
-## 2 House             3                733.               512.               -2276
-## 3 not_stated        4                650.               690                -3282</code></pre>
+## 1 Apartment        13                750                690               -4326 
+## 2 House             3                978.               512.              -2276 
+## 3 not_stated        4                650.               690               -5230.</code></pre>
 <pre class="r"><code># 3. what explains the difference: distance and size
 analysis |&gt;
   dplyr::select(hud_ratio, miles_to_brick, bedrooms, bathrooms, sqft) |&gt;
   stats::cor(use = &quot;pairwise.complete.obs&quot;) |&gt;
   round(2)</code></pre>
 <pre><code>##                hud_ratio miles_to_brick bedrooms bathrooms  sqft
-## hud_ratio           1.00          -0.29    -0.33     -0.18 -0.17
+## hud_ratio           1.00          -0.29    -0.31     -0.14 -0.11
 ## miles_to_brick     -0.29           1.00    -0.06     -0.19  0.13
-## bedrooms           -0.33          -0.06     1.00      0.83  0.88
-## bathrooms          -0.18          -0.19     0.83      1.00  0.82
-## sqft               -0.17           0.13     0.88      0.82  1.00</code></pre>
+## bedrooms           -0.31          -0.06     1.00      0.83  0.88
+## bathrooms          -0.14          -0.19     0.83      1.00  0.82
+## sqft               -0.11           0.13     0.88      0.82  1.00</code></pre>
 </div>
 <div id="extra-benchmarks-and-red-brick-transparency" class="section level2">
 <h2>Extra benchmarks and Red Brick transparency</h2>
