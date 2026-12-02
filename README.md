@@ -23,8 +23,7 @@ How much do student rental houses in Oxford, Ohio, exceed HUD Fair Market Rent b
 2. How much are students paying individually?
 3. What explains the difference in rental prices?
 
-Oxford has a large student population that creates steady demand for off-campus housing, but local property management companies often don't post rents publicly. This project collects the prices that *are* public and compares them with HUD Fair Market Rent and Miami University's on-campus housing cost.
-
+Oxford has a large student population that creates steady demand for off-campus housing, but local property management companies often don't post rents publicly. This project collects listing prices from company websites, rental sites and emails to companies, and compares them with HUD Fair Market Rent and Miami University's on-campus and off-campus cost estimates.
 ## Data Sources
 
 | Source | Method | What it provides |
@@ -37,6 +36,7 @@ Oxford has a large student population that creates steady demand for off-campus 
 | HUD Fair Market Rent, ZIP 45056 | API (HUD FMR API) | Studio–4BR benchmark rents, including utilities |
 | City of Oxford Rental Unit Report (Nov 2026) | PDF extraction (pdftools + regex) | All 4,940 permitted rental units and maximum legal occupancy |
 | Listing descriptions | LLM extraction (ellmer) | Price basis (per person / whole unit), price period, extra fees, utilities, furnished, lease length, property type |
+| Company websites, listing sites and emails to companies | Entered by hand | Final dataset: 70 listings with price, beds, baths, occupancy and location |
 
 Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, homes.com, forrent.com, Redfin. Park Place, Elevate and Red Brick don't post data that can be scraped, so their listings were entered by hand (see Final Dataset).
 
@@ -104,10 +104,10 @@ Steps 1–11 are the scraping and cleaning pipeline. Most large Oxford companies
 |---|---|---|
 | Missing values | Some listings had no price, square footage, or coordinates | Listings with no price were left out; missing square footage is `NA`. Missing coordinates were looked up with the U.S. Census geocoder. |
 | Inconsistent formats | Addresses written differently across sites ("St." vs "St", unit numbers) | Addresses entered in one format: "number street, Oxford, OH 45056". |
-| Duplicate records | The same building listed on more than one site | Matched on `addr_key`; kept one copy from the higher-priority site and logged each dropped copy in `validation_table.csv`. |
+| Duplicate records (scraped pipeline) | The same building listed on more than one site | Matched on `addr_key`; kept one copy from the higher-priority site and logged each dropped copy in `validation_table.csv`. |
 | Prices posted different ways | Some listings price per semester, others per month; some sites don't say whether a price is per person or for the whole unit | Converted every price to per person per month (semester × 2 ÷ 9). Posted prices treated as per person and multiplied by maximum occupancy. |
 | Prices not public | Elevate, Park Place, Red Brick and others don't post data that can be scraped | Entered listings by hand from company websites and emailed companies for missing prices. |
-| Mismatched keys | Joining listings to City of Oxford records by address | 14 of 23 listings matched; the rest keep `max_occupancy = NA` and are flagged. 221 of 4,940 city records had a cut-off building address in the PDF (`split_ok = FALSE`); their unit address was rebuilt with a street-suffix regex. |
+| Mismatched keys (scraped pipeline) | Joining listings to City of Oxford records by address | 14 of 23 listings matched; the rest keep `max_occupancy = NA` and are flagged. 221 of 4,940 city records had a cut-off building address in the PDF (`split_ok = FALSE`); their unit address was rebuilt with a street-suffix regex. |
 
 ## Validation Rules
 
