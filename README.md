@@ -113,6 +113,10 @@ Conversions: semester prices × 2 ÷ 12 months; per-person prices × bedrooms; r
 - Large local companies (Park Place, Elevate, Red Brick) do not post most prices, so the sample over-represents companies that list on rental websites.
 - HUD has no benchmark above 4 bedrooms; we used HUD's own +15% per bedroom rule.
 - LLM-extracted fields (price basis, period, fees) were hand-checked on a sample of 5 listings; [results].
+- Missing values: no price or no bedrooms gets flagged and excluded, which is how 23 listings becomes 20. "not_stated" LLM fields were kept as "not_stated".
+- Inconsistent formats: semester or per-person prices were converted to monthly whole-unit rent, and fees added.
+- Duplicates: the same building on two sites was matched by address, and the higher-priority site's version was kept.
+- Mismatched keys: 14 of 23 listings matched a City of Oxford record. 221 city records had cut-off addresses.
 - City of Oxford records were matched by address; 14 of 23 listings matched. 221 of 4,940 city records had an incomplete building address in the PDF.
-- On-campus housing includes utilities and furniture, so the dorm comparison is not exactly like-for-like.
+- On-campus housing includes utilities and furniture, so the dorm comparison is not exactly apples-to-apples.
 - Distance to Brick Street is straight-line, not actual walking route.
