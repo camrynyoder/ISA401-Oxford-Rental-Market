@@ -12,8 +12,8 @@
 | Member | Role |
 |---|---|
 | Camryn Yoder ([portfolio link]) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
-| Lindsey Carothers ([portfolio link]) | Tableau storyboard and findings |
-| Amelia Hopkins ([portfolio link]) | README, LLM hand-check, project write-up |
+| Lindsey Carothers ([portfolio link]) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
+| Amelia Hopkins ([portfolio link]) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
 
 ## Research Question
 
