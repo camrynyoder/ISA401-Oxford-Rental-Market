@@ -9,10 +9,6 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r setup2}
-dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
-```
-
 
 ## Purpose
 Scrape Red Brick Property Management's 2027-28 student listings. Each listing page has its details as "Label: value" lines, so we pull each label with a regular expression.

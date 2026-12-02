@@ -1,6 +1,6 @@
 ---
 title: "Project Final"
-author: "Camryn Yoder"
+author: "Camryn Yoder, Lindsey Carothers & Amelia Hopkins"
 date: "2026-11-30"
 output: html_document
 ---
@@ -80,7 +80,7 @@ final = listings |>
     over_hud_dollars   = rent_unit_month_all_in - fmr_final,
     rent_per_bed       = rent_unit_month_all_in / bedrooms,
     hud_per_bed        = fmr_final / bedrooms,
-       annual_per_person  = rent_per_bed * 9,
+    annual_per_person  = rent_per_bed * 9,
     vs_dorm_per_year   = annual_per_person - dorm_per_year,
     rent_per_legal_occupant = rent_unit_month_all_in / max_occupancy,
 
@@ -151,11 +151,9 @@ analysis |>
 
 ## Extra benchmarks and Red Brick transparency
 
-## Extra benchmarks and Red Brick transparency
-
 ```{r extras}
 # Miami's own estimate of off-campus housing cost (2027 cohort COA, annual)
-miami_offcampus_per_year = 6586
+miami_offcampus_per_year = 6568
 
 final = final |>
   dplyr::mutate(vs_miami_offcampus_per_year = annual_per_person - miami_offcampus_per_year)
@@ -178,7 +176,7 @@ readr::write_csv(redbrick_summary, "data/redbrick_summary.csv")
 
 
 
-## Save for Tableau
+## Save scraped-listing results
 ```{r save}
 final |>
   dplyr::select(

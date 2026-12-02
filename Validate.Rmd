@@ -54,7 +54,7 @@ listing_flags = dplyr::bind_rows(
   listings |> dplyr::filter(keep, is.na(bedrooms)) |>
     flag("Missing bedrooms", "Excluded from HUD comparison"),
   listings |> dplyr::filter(keep, bedrooms > 4) |>
-    flag("More than 4 bedrooms (no HUD benchmark)", "Excluded from HUD comparison"),
+    flag("More than 4 bedrooms (no HUD benchmark)", "Used HUD's 4BR rent + 15% per extra bedroom"),
   listings |> dplyr::filter(keep, !is.na(fmr), price > 2 * fmr, price_period %in% c("not_stated", NA)) |>
     flag("Price over 2x HUD rent and price period not stated", "Flagged as price period unclear"),
   listings |> dplyr::filter(keep, !is.na(description), nchar(description) < 30) |>

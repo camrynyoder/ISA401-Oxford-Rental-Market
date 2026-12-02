@@ -438,7 +438,7 @@ listing_flags = dplyr::bind_rows(
   listings |&gt; dplyr::filter(keep, is.na(bedrooms)) |&gt;
     flag(&quot;Missing bedrooms&quot;, &quot;Excluded from HUD comparison&quot;),
   listings |&gt; dplyr::filter(keep, bedrooms &gt; 4) |&gt;
-    flag(&quot;More than 4 bedrooms (no HUD benchmark)&quot;, &quot;Excluded from HUD comparison&quot;),
+    flag(&quot;More than 4 bedrooms (no HUD benchmark)&quot;, &quot;Used HUD&#39;s 4BR rent + 15% per extra bedroom&quot;),
   listings |&gt; dplyr::filter(keep, !is.na(fmr), price &gt; 2 * fmr, price_period %in% c(&quot;not_stated&quot;, NA)) |&gt;
     flag(&quot;Price over 2x HUD rent and price period not stated&quot;, &quot;Flagged as price period unclear&quot;),
   listings |&gt; dplyr::filter(keep, !is.na(description), nchar(description) &lt; 30) |&gt;
@@ -464,9 +464,9 @@ dplyr::count(validation, rule)</code></pre>
 <pre><code>## # A tibble: 7 × 2
 ##   rule                                                     n
 ##   &lt;chr&gt;                                                &lt;int&gt;
-## 1 Duplicate: same building listed on another site          8
+## 1 Duplicate: same building listed on another site          9
 ## 2 Listing gives no details (&#39;Contact for details.&#39;)        8
-## 3 Missing bedrooms                                         3
+## 3 Missing bedrooms                                         2
 ## 4 More than 4 bedrooms (no HUD benchmark)                  1
 ## 5 Per-semester amount x 2 does not equal annual amount     2
 ## 6 Price over 2x HUD rent and price period not stated       6
@@ -483,8 +483,8 @@ dplyr::count(validation, rule)</code></pre>
 ##  6 listings 712 S Poplar St                  Zumper        Duplicate: sa… Exclu…
 ##  7 listings 306 N Main St                    Zumper        Duplicate: sa… Exclu…
 ##  8 listings 321 S. Main St.                  ApartmentList Duplicate: sa… Exclu…
-##  9 listings Miami Preserve - Student Housing ApartmentList Missing bedro… Exclu…
-## 10 listings 331 East Chestnut Street         ApartmentList Missing bedro… Exclu…
+##  9 listings 331 East Chestnut Street         ApartmentList Duplicate: sa… Exclu…
+## 10 listings Miami Preserve - Student Housing ApartmentList Missing bedro… Exclu…
 ## # ℹ 22 more rows</code></pre>
 <pre class="r"><code>readr::write_csv(validation, &quot;data/validation_table.csv&quot;)</code></pre>
 </div>
