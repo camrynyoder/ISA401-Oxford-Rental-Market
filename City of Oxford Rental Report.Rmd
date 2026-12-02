@@ -31,7 +31,6 @@ if (!file.exists(pdf_path)) {
 string per line of the report.
 
 ```{r read}
-install.packages("pdftools")
 pages = pdftools::pdf_text(pdf_path)
 length(pages)
 
