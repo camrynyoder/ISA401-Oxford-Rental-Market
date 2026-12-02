@@ -13,7 +13,7 @@
 |---|---|
 | Camryn Yoder (https://camrynyoder.github.io/portfolio/) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
 | Lindsey Carothers (https://carothlj-source.github.io/portfolio/) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
-| Amelia Hopkins ([portfolio link]) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
+| Amelia Hopkins (https://ameliahopkins.github.io/portfolio/) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
 
 ## Research Question
 
