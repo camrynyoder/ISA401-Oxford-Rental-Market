@@ -38,7 +38,7 @@ Oxford has a large student population that creates steady demand for off-campus 
 | City of Oxford Rental Unit Report (Nov 2026) | PDF extraction (pdftools + regex) | All 4,940 permitted rental units and maximum legal occupancy |
 | Listing descriptions | LLM extraction (ellmer) | Price basis (per person / whole unit), price period, extra fees, utilities, furnished, lease length, property type |
 
-Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, homes.com, forrent.com, Redfin. Park Place's site is JavaScript-rendered, and Elevate does not post rents.
+Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, homes.com, forrent.com, Redfin. Park Place, Elevate and Red Brick don't post data that can be scraped, so their listings were entered by hand (see Final Dataset).
 
 ## Pipeline (run in this order)
 
@@ -54,7 +54,7 @@ Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, home
 | 8 | `HUD API.Rmd` | hud_fmr_45056.csv |
 | 9 | `LLM Extract.Rmd` | llm_fields.csv |
 | 10 | `Validate.Rmd` | listings_joined.csv, validation_table.csv |
-| 11 | `Final Project Final.Rmd` | final_tableau.csv, redbrick_summary.csv |
+| 11 | `Final Project Final.Rmd` | redbrick_summary.csv |
 | 12 | Hand-entered listings (Google Sheet, Houses + Apartments tabs) | oxford_rentals_combined.csv (final dataset used in Tableau) |
 
 ## How to Reproduce
@@ -96,14 +96,14 @@ Most large Oxford companies (Elevate, Park Place, Red Brick, Oxford Real Estate,
 | `lat`, `lng` | Coordinates (U.S. Census geocoder or listing site) |
 | `miles_to_brick`, `walk_min_to_brick` | Straight-line (haversine) distance to Brick Street Bar (39.5108, −84.7411) and walking time at 3 mph |
 
-The earlier scraped pipeline (steps 1–11) produced `data/final_tableau.csv`, but only 20 of its listings had usable prices, so we switched to the hand-entered dataset for the final analysis.
+Steps 1–11 are the scraping and cleaning pipeline. Most large Oxford companies don't post prices that can be scraped, so the final analysis and Tableau dashboard use the hand-entered `data/oxford_rentals_combined.csv`.
 
 ## Data Issues and How We Handled Them
 
 | Issue | Where it showed up | How we handled it |
 |---|---|---|
-| Missing values | Listings with no price ("Contact for details") or no bedroom count | Flagged (`flag_no_price`, `flag_no_bedrooms`) and left out of rent comparisons: 23 listings → 20 usable. LLM fields a listing didn't mention are coded `"not_stated"` instead of guessed. |
-| Inconsistent formats | Prices posted per person, per semester, or per unit per month; addresses written differently across sites ("St." vs "St", unit numbers, capitalization) | Every price converted to monthly whole-unit rent (semester × 2 ÷ 12; per person × bedrooms) plus required monthly fees. Addresses standardized into `addr_key` before any join. |
+| Missing values | Some listings had no price, square footage, or coordinates | Listings with no price were left out; missing square footage is `NA`. Missing coordinates were looked up with the U.S. Census geocoder. |
+| Inconsistent formats | Addresses written differently across sites ("St." vs "St", unit numbers) | Addresses entered in one format: "number street, Oxford, OH 45056". |
 | Duplicate records | The same building listed on more than one site | Matched on `addr_key`; kept one copy from the higher-priority site and logged each dropped copy in `validation_table.csv`. |
 | Prices posted different ways | Some listings price per semester, others per month; some sites don't say whether a price is per person or for the whole unit | Converted every price to per person per month (semester × 2 ÷ 9). Posted prices treated as per person and multiplied by maximum occupancy. |
 | Prices not public | Elevate, Park Place, Red Brick and others don't post data that can be scraped | Entered listings by hand from company websites and emailed companies for missing prices. |
@@ -111,7 +111,7 @@ The earlier scraped pipeline (steps 1–11) produced `data/final_tableau.csv`, b
 
 ## Validation Rules
 
-`Validate.Rmd` checks every listing and writes `data/validation_table.csv`:
+`Validate.Rmd` checked the scraped listings (steps 1–10) and writes `data/validation_table.csv`. For the final hand-entered dataset, we recomputed the HUD benchmark, ratio and distance columns in code and fixed the rows that didn't match.
 
 1. Duplicate listings across sites (same address)
 2. Listings with no details ("Contact for details")
