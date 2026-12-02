@@ -32,7 +32,7 @@ Oxford has a large student population that creates steady demand for off-campus 
 | Rentler (Oxford listings) | Web scraping (rvest, JSON-LD) | Price, beds, baths, sqft, location, description |
 | ApartmentList (Oxford listings) | Web scraping (JSON-LD) | Price, beds, baths |
 | Red Brick Miami (100 listings, 2027-28) | Web scraping (rvest, regex) | Bedrooms, bathrooms, residents, posted price (if any) |
-| Miami University Cost of Attendance | Web scraping (html_table) | On-campus housing cost ($11,076/yr) and off-campus estimate ($6,586/yr) |
+| Miami University Cost of Attendance | Web scraping (html_table) | On-campus housing cost ($11,076/yr) and off-campus estimate ($6,568/yr), 2027 cohort |
 | HUD Fair Market Rent, ZIP 45056 | API (HUD FMR API) | Studio–4BR benchmark rents, including utilities |
 | City of Oxford Rental Unit Report (Nov 2026) | PDF extraction (pdftools + regex) | All 4,940 permitted rental units and maximum legal occupancy |
 | Listing descriptions | LLM extraction (ellmer) | Price basis (per person / whole unit), price period, extra fees, utilities, furnished, lease length, property type |
@@ -60,19 +60,19 @@ Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, home
 ## How to Reproduce
 
 1. Clone this repository and open `project.Rproj` in RStudio.
-2. Create a `.Renviron` file in the project folder with your own keys (not included in this repo):
-   ```
+2. Create a `.Renviron` file in your home folder (`~/.Renviron`) with your own keys (not included in this repo):
+3. ```
    HUD_API_KEY=your_hud_token
    OPENAI_API_KEY=your_openai_key
    ```
    Get a free HUD token at https://www.huduser.gov/portal/dataset/fmr-api.html
-3. Install packages:
+4. Install packages:
    ```r
    install.packages(c("rmarkdown", "knitr", "httr2", "rvest", "jsonlite", "robotstxt",
                       "dplyr", "tidyr", "tibble", "purrr", "stringr", "readr",
                       "lubridate", "pdftools", "ellmer"))
    ```
-4. Knit the Rmds in the order above. Scraped listings change over time, so re-running will give slightly different listings.
+5. Knit the Rmds in the order above. Scraped listings change over time, so re-running will give slightly different listings.
 
 Every Rmd reads from and writes to `data/` (paths are relative to the project folder, so open `project.Rproj` first). The knitted `.html` next to each Rmd shows its output from our run. `data/oxford_rental_units_2026_11.pdf` is the copy of the City of Oxford report we used; `City of Oxford Rental Report.Rmd` downloads it again only if it is missing.
 
@@ -92,7 +92,7 @@ Most large Oxford companies (Elevate, Park Place, Red Brick, Oxford Real Estate,
 | `hud_total_benchmark_fixed` | HUD Fair Market Rent for ZIP 45056 by bedrooms. HUD publishes studio–4BR only; for 5+ bedrooms we used 4BR × (1 + 0.15 × extra bedrooms) |
 | `hud_ratio`, `over_hud_dollars` | All-in rent ÷ HUD benchmark, and all-in rent − HUD benchmark |
 | `vs_oncampusdorm_per_year` | Per-person monthly rent × 9 − $11,076 (Miami on-campus housing) |
-| `vs_miamioffcampusestimate_per_year` | Per-person monthly rent × 9 − $6,586 (Miami's off-campus estimate) |
+| `vs_miamioffcampusestimate_per_year` | Per-person monthly rent × 9 − $6,568 (Miami's off-campus estimate, 2027 cohort) |
 | `lat`, `lng` | Coordinates (U.S. Census geocoder or listing site) |
 | `miles_to_brick`, `walk_min_to_brick` | Straight-line (haversine) distance to Brick Street Bar (39.5108, −84.7411) and walking time at 3 mph |
 
@@ -126,7 +126,7 @@ Steps 1–11 are the scraping and cleaning pipeline. Most large Oxford companies
 Based on `data/oxford_rentals_combined.csv` (70 listings):
 
 1. **How far above HUD:** 97% of listings cost more than HUD Fair Market Rent. The median listing is 2.38× HUD, or $2,761 a month more for the whole unit.
-2. **What students pay:** the median is $1,105 per person per month ($9,945 for a 9-month year). 79% of listings are cheaper than Miami's $11,076 on-campus housing, but 94% cost more than Miami's $6,586 off-campus estimate (median $3,359 a year more).
+2. **What students pay:** the median is $1,105 per person per month ($9,945 for a 9-month year). 79% of listings are cheaper than Miami's $11,076 on-campus housing, but 94% cost more than Miami's $6,568 off-campus estimate (median $3,377 a year more).
 3. **What explains the gap:** the more people a unit is built for, the bigger the markup. HUD ratio correlates with max occupancy (r = 0.77), bedrooms (r = 0.73) and bathrooms (r = 0.58). Houses run 2.63× HUD, apartments 1.75× and studios 1.68×. Listings with 5+ bedrooms run 3.27× vs. 1.43× for 0–2 bedrooms. Distance to Brick Street barely matters (r = −0.17).
 4. **Companies:** among companies with several listings, Red Brick (3.22×, n = 5), Elevate (2.64×, n = 20) and Park Place (2.47×, n = 14) run highest; Oxford Real Estate is lowest (1.46×, n = 10).
 
