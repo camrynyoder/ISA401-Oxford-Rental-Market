@@ -1,0 +1,79 @@
+dataset,record,source,rule,action
+oxford_rentals_combined,"112 E High St #201, Oxford, OH 45056",Park Place Real Estate,Several units share one building page,Kept; different unit numbers and prices
+oxford_rentals_combined,"112 E High St #302, Oxford, OH 45056",Park Place Real Estate,Several units share one building page,Kept; different unit numbers and prices
+oxford_rentals_combined,"15 W Church St #401, Oxford, OH 45056",Park Place Real Estate,Several units share one building page,Kept; different unit numbers and prices
+oxford_rentals_combined,"15 W Church St #402, Oxford, OH 45056",Park Place Real Estate,Several units share one building page,Kept; different unit numbers and prices
+oxford_rentals_combined,"15 W Church St #201, Oxford, OH 45056",Park Place Real Estate,Several units share one building page,Kept; different unit numbers and prices
+oxford_rentals_combined,"15 W Church St #202, Oxford, OH 45056",Park Place Real Estate,Several units share one building page,Kept; different unit numbers and prices
+oxford_rentals_combined,"615 Ogden Ct, Oxford, OH 45056",Rentler,Same address listed more than once,Kept; separate units with their own listing links
+oxford_rentals_combined,"615 Ogden Ct, Oxford, OH 45056",Rentler,Same address listed more than once,Kept; separate units with their own listing links
+oxford_rentals_combined,"615 Ogden Ct, Oxford, OH 45056",Rentler,Same address listed more than once,Kept; separate units with their own listing links
+oxford_rentals_combined,"216 E Sycamore St, Oxford, OH 45056",Rentler,Same address listed more than once,Kept; separate units with their own listing links
+oxford_rentals_combined,"216 E Sycamore St, Oxford, OH 45056",Rentler,Same address listed more than once,Kept; separate units with their own listing links
+oxford_rentals_combined,"5422 College Corner Pike #220, Oxford, OH 45056",ApartmentList,Missing company,Kept; shown as Unknown in Tableau
+oxford_rentals_combined,"324 S Poplar St, Oxford, OH 45056",Park Place Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"218 N College Ave, Oxford, OH 45056",Red Brick Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"216 N College Ave, Oxford, OH 45056",Red Brick Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"508 S College Ave, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"520 S Main St, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"114 E Withrow St, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"7 W Walnut St, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"117 Ardmore Dr, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"613 S Main St, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"108 S Main St, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"215 N Main St, Oxford, OH 45056",Park Place Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"100 S College Ave, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"307 N Campus Ave, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"300 E Withrow St, Oxford, OH 45056",Elevate Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"321 N Beech St, Oxford, OH 45056",College Street Properties,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"16 N Elm St, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"315 University Ave, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"310 E Vine St, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"113 W Collins St, Oxford, OH 45056",Rent College Pads,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"321 S Main St, Oxford, OH 45056",Rentler,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"115 S College Ave, Oxford, OH 45056",Red Brick Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"101 E Church St, Oxford, OH 45056",Red Brick Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"230 E Vine St, Oxford, OH 45056",Red Brick Miami,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"18 W Collins St, Oxford, OH 45056",Private Landlord,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"5422 College Corner Pike #220, Oxford, OH 45056",ApartmentList,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"311 S Poplar St, Oxford, OH 45056",Park Place Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"15 W Church St #201, Oxford, OH 45056",Park Place Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"15 W Church St #202, Oxford, OH 45056",Park Place Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"112 W High St #5, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"28 E High St #C, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"26 E Walnut St #8, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"23 E High St #3, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"205 E Vine St #9, Oxford, OH 45056",Oxford Real Estate,Missing square footage,Kept as NA; left out of the sqft correlation
+oxford_rentals_combined,"115 S College Ave, Oxford, OH 45056",Red Brick Miami,Missing listing link,Kept; price confirmed with the company
+oxford_rentals_combined,"101 E Church St, Oxford, OH 45056",Red Brick Miami,Missing listing link,Kept; price confirmed with the company
+oxford_rentals_combined,"230 E Vine St, Oxford, OH 45056",Red Brick Miami,Missing listing link,Kept; price confirmed with the company
+oxford_rentals_combined,"18 W Collins St, Oxford, OH 45056",Private Landlord,Missing listing link,Kept; price confirmed with the company
+oxford_rentals_combined,"324 S Poplar St, Oxford, OH 45056",Park Place Real Estate,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"322 S Poplar St, Oxford, OH 45056",Park Place Real Estate,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"1877 Snowy Ln, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"1 Wooster Pl, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"230 E Withrow St, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"108 S Main St, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"215 N Main St, Oxford, OH 45056",Park Place Real Estate,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"214 N Campus Ave, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"100 S College Ave, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"307 N Campus Ave, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"300 E Withrow St, Oxford, OH 45056",Elevate Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"321 N Beech St, Oxford, OH 45056",College Street Properties,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"113 W Collins St, Oxford, OH 45056",Rent College Pads,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"321 S Main St, Oxford, OH 45056",Rentler,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"126 E Church St, Oxford, OH 45056",Park Place Real Estate,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"115 S College Ave, Oxford, OH 45056",Red Brick Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"101 E Church St, Oxford, OH 45056",Red Brick Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"230 E Vine St, Oxford, OH 45056",Red Brick Miami,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"18 W Collins St, Oxford, OH 45056",Private Landlord,More than 4 bedrooms (no HUD rent published),HUD 4-bedroom rent + 15% per extra bedroom
+oxford_rentals_combined,"321 S Main St, Oxford, OH 45056",Rentler,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"115 S College Ave, Oxford, OH 45056",Red Brick Miami,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"101 E Church St, Oxford, OH 45056",Red Brick Miami,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"650 McGuffey Ave, Oxford, OH 45056",Rentler,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"216 E Sycamore St, Oxford, OH 45056",Rentler,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"216 E Sycamore St, Oxford, OH 45056",Rentler,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"306 N Main St, Oxford, OH 45056",Rentler,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"712 S Poplar St, Oxford, OH 45056",Zillow,Occupancy differs from bedroom count,Kept; checked against the listing
+oxford_rentals_combined,"321 S Main St, Oxford, OH 45056",Rentler,More than 4x HUD (possible outlier),Rechecked price against the listing; kept
+oxford_rentals_combined,"126 E Church St, Oxford, OH 45056",Park Place Real Estate,More than 4x HUD (possible outlier),Rechecked price against the listing; kept

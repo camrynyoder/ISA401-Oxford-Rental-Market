@@ -1,0 +1,71 @@
+source,address,company,property_type,bedrooms,bathrooms,sqft,max_occupancy,rent_per_occupant,price_period,lat,lng,link
+Zumper,"609 S Main St, Oxford, OH 45056",CAM Property Group,House,4,3,1686,4,4150.0,per_semester,39.50317,-84.7423,https://www.zumper.com/listings/30082079p/4-bedroom-oxford-oh
+Zumper,"331 E Chestnut St #1, Oxford, OH 45056",FFT Solutions,House,4,3,2400,4,4400.0,per_semester,39.50025,-84.7369,https://www.zumper.com/listings/3124641p/4-bedroom-oxford-oh
+Zumper,"926 Cedar Dr #WH, Oxford, OH 45056",FFT Solutions,House,4,2,2576,4,3200.0,per_semester,39.49961,-84.7365,https://www.miamiohoffcampus.com/housing/property/926-cedar-dr-oxford-oh/9s5z4s7
+Park Place Real Estate,"324 S Poplar St, Oxford, OH 45056",Park Place Real Estate,House,6,2,,6,4600.0,per_semester,39.50629,-84.74174,https://www.zumper.com/listings/15825207p/4-bedroom-oxford-oh
+Park Place Real Estate,"322 S Poplar St, Oxford, OH 45056",Park Place Real Estate,House,12,6,750,12,3750.0,per_semester,39.50612,-84.74127,https://parkplacerealestate.net/322-s-poplar
+Park Place Real Estate,"940 Silvoor Ln, Oxford, OH 45056",Park Place Real Estate,House,4,2,1560,4,4200.0,per_semester,39.49912,-84.73395,https://parkplacerealestate.net/940-silvoor
+Red Brick Miami,"218 N College Ave, Oxford, OH 45056",Red Brick Miami,House,4,2,,4,3950.0,per_semester,39.51335,-84.74579,https://redbrickmiami.com/listings/218-n-college-ave/
+Red Brick Miami,"216 N College Ave, Oxford, OH 45056",Red Brick Miami,House,3,1,,3,3500.0,per_semester,39.51323,-84.74582,https://redbrickmiami.com/listings/216-n-college-ave-2/
+Elevate Miami,"435 Lincoln Ave, Oxford, OH 45056",Elevate Miami,House,3,2,1125,3,4500.0,per_semester,39.51602,-84.74481,https://elevatemiamiproperty.com/luxe-on-lincoln/
+Elevate Miami,"105 Oberlin Ct, Oxford, OH 45056",Elevate Miami,House,3,2,1752,3,5000.0,per_semester,39.50518,-84.74165,https://elevatemiamiproperty.com/105-oberlin-ct/
+Elevate Miami,"508 S College Ave, Oxford, OH 45056",Elevate Miami,House,3,3,,3,5500.0,per_semester,39.50451,-84.74596,https://elevatemiamiproperty.com/508-s-college-ave/
+Elevate Miami,"111 Ardmore Dr, Oxford, OH 45056",Elevate Miami,House,3,2,1248,3,4750.0,per_semester,39.50106,-84.74056,https://elevatemiamiproperty.com/bachelorette-hall/
+Elevate Miami,"520 S Main St, Oxford, OH 45056",Elevate Miami,House,4,2,,4,5500.0,per_semester,39.5041,-84.7429,https://elevatemiamiproperty.com/520-s-main-st/
+Elevate Miami,"22 Linden Ave, Oxford, OH 45056",Elevate Miami,House,4,2,1752,4,5500.0,per_semester,39.50431,-84.7417,https://elevatemiamiproperty.com/22-linden-ave/
+Elevate Miami,"114 E Withrow St, Oxford, OH 45056",Elevate Miami,House,4,3,,4,5900.0,per_semester,39.51294,-84.73983,https://elevatemiamiproperty.com/114-e-withrow/
+Elevate Miami,"7 W Walnut St, Oxford, OH 45056",Elevate Miami,House,4,4,,4,5900.0,per_semester,39.50927,-84.74288,https://elevatemiamiproperty.com/7-w-walnut/
+Elevate Miami,"117 Ardmore Dr, Oxford, OH 45056",Elevate Miami,House,4,2,,4,4000.0,per_semester,39.50107,-84.73999,https://elevatemiamiproperty.com/117-ardmore-drive/
+Elevate Miami,"613 S Main St, Oxford, OH 45056",Elevate Miami,House,4,2,,4,5250.0,per_semester,39.50273,-84.74233,https://elevatemiamiproperty.com/613-s-main/
+Elevate Miami,"1877 Snowy Ln, Oxford, OH 45056",Elevate Miami,House,5,3,2667,5,1100.0,per_month,39.49932,-84.77381,https://elevatemiamiproperty.com/181877-snowy-lane-subheading/
+Elevate Miami,"1 Wooster Pl, Oxford, OH 45056",Elevate Miami,House,5,2,2728,5,5300.0,per_semester,39.5056,-84.7422,https://elevatemiamiproperty.com/1-wooster-place/
+Elevate Miami,"230 E Withrow St, Oxford, OH 45056",Elevate Miami,House,5,2,1200,5,5700.0,per_semester,39.51269,-84.73787,https://elevatemiamiproperty.com/bikinis-and-martinis/
+Elevate Miami,"108 S Main St, Oxford, OH 45056",Elevate Miami,House,5,2,,5,5950.0,per_semester,39.50906,-84.74296,https://elevatemiamiproperty.com/pour-house/
+Park Place Real Estate,"215 N Main St, Oxford, OH 45056",Park Place Real Estate,House,8,2,,8,5650.0,per_semester,39.51322,-84.74196,https://parkplacerealestate.net/215-n-main-1b1c
+Elevate Miami,"214 N Campus Ave, Oxford, OH 45056",Elevate Miami,House,9,4,4164,9,5800.0,per_semester,39.51317,-84.73974,https://elevatemiamiproperty.com/321-n-college/
+Elevate Miami,"100 S College Ave, Oxford, OH 45056",Elevate Miami,House,8,4,,8,5500.0,per_semester,39.50929,-84.74593,https://elevatemiamiproperty.com/100-s-college/
+Elevate Miami,"307 N Campus Ave, Oxford, OH 45056",Elevate Miami,House,6,4,,6,5950.0,per_semester,39.51395,-84.73894,https://elevatemiamiproperty.com/cherry-poppins/
+Elevate Miami,"300 E Withrow St, Oxford, OH 45056",Elevate Miami,House,9,3,,9,5900.0,per_semester,39.51278,-84.73737,https://elevatemiamiproperty.com/321-n-college-2/
+College Street Properties,"306 N Beech St, Oxford, OH 45056",College Street Properties,House,4,3,1792,4,4995.0,per_semester,39.51436,-84.74458,https://collegestreetproperties.com/306-n-beech/
+College Street Properties,"321 N Beech St, Oxford, OH 45056",College Street Properties,House,5,2,,5,4995.0,per_semester,39.51481,-84.74362,https://collegestreetproperties.com/residential321-north-beech/
+Oxford Real Estate,"16 N Elm St, Oxford, OH 45056",Oxford Real Estate,House,1,1,,1,3700.0,per_semester,39.51118,-84.7474,https://oxre.com/rentals/16-5-north-elm-2728
+Oxford Real Estate,"1024 Arrowhead Dr, Oxford, OH 45056",Oxford Real Estate,House,4,3,1686,4,3800.0,per_semester,39.49798,-84.73929,https://oxre.com/rentals/1024-arrowhead
+Oxford Real Estate,"118 Plum St, Oxford, OH 45056",Oxford Real Estate,House,4,2,1846,4,4850.0,per_semester,39.502,-84.74024,https://oxre.com/rentals/118-plum-street
+Oxford Real Estate,"315 University Ave, Oxford, OH 45056",Oxford Real Estate,House,4,2,,4,5260.0,per_semester,39.51448,-84.7373,https://oxre.com/rentals/315-north-university-282
+Oxford Real Estate,"310 E Vine St, Oxford, OH 45056",Oxford Real Estate,House,4,2,,4,5700.0,per_semester,39.51377,-84.73714,https://oxre.com/rentals/310-east-vine-street
+Rent College Pads,"113 W Collins St, Oxford, OH 45056",4U Property Management,House,6,2,,6,5000.0,per_semester,39.50828,-84.7446,https://www.rentcollegepads.com/city/oxford-oh/listings/coll-ur-daddy-113-w-collins-62370
+Rentler,"321 S Main St, Oxford, OH 45056",College Real Estate Property Management,House,7,3,,8,2000.0,per_month,39.50623,-84.7422,https://www.rentler.com/places-for-rent/oh/oxford/321-s-main-st/13172852
+Park Place Real Estate,"126 E Church St, Oxford, OH 45056",Park Place Real Estate,House,8,4,4000,8,7000.0,per_semester,39.51156,-84.73986,https://parkplacerealestate.net/126-e-church
+Red Brick Miami,"115 S College Ave, Oxford, OH 45056",Red Brick Miami,House,7,2,,8,5191.67,per_semester,39.50886,-84.74555,
+Red Brick Miami,"101 E Church St, Oxford, OH 45056",Red Brick Miami,House,7,4,,8,4950.0,per_semester,39.51146,-84.74074,
+Red Brick Miami,"230 E Vine St, Oxford, OH 45056",Red Brick Miami,House,8,4,,8,5350.0,per_semester,39.51363,-84.73824,
+Private Landlord,"18 W Collins St, Oxford, OH 45056",Private Landlord,House,14,8,,14,5000.0,per_semester,39.50847,-84.74332,
+Zumper,"325 W High St, Oxford, OH 45056",Grove Street Properties LLC,Apartment,1,1,325,1,750.0,per_month,39.51029,-84.7489,https://www.zumper.com/apartment-buildings/p1454310/georgian-arms-oxford-oh
+Zumper,"816 S College Ave, Oxford, OH 45056",Century 21,Apartment,4,2,1400,4,3200.0,per_semester,39.50098,-84.746,https://www.zumper.com/listings/25618180p/4-bedroom-oxford-oh
+Rentler,"615 Ogden Ct, Oxford, OH 45056",Renewed,Apartment,3,2,1046,3,1450.0,per_month,39.50346,-84.7506,https://www.rentler.com/places-for-rent/oh/oxford/615-ogden-ct/13997143
+Rentler,"615 Ogden Ct, Oxford, OH 45056",Renewed,Apartment,2,1,755,2,1200.0,per_month,39.50346,-84.7506,https://www.rentler.com/places-for-rent/oh/oxford/615-ogden-ct/13997142
+Rentler,"615 Ogden Ct, Oxford, OH 45056",Renewed,Apartment,1,1,588,1,1000.0,per_month,39.50346,-84.7506,https://www.rentler.com/places-for-rent/oh/oxford/615-ogden-ct/13992593
+Rentler,"20 W Sycamore St #2, Oxford, OH 45056",College Real Estate Property Management,Apartment,4,2,1200,4,1600.0,per_month,39.51537,-84.7437,https://www.rentler.com/places-for-rent/oh/oxford/20-w-sycamore-st/13981437
+Rentler,"650 McGuffey Ave, Oxford, OH 45056",College Real Estate Property Management,Apartment,2,2,1040,4,900.0,per_month,39.5034,-84.7531,https://www.rentler.com/places-for-rent/oh/oxford/650-mcguffey-ave/13877979
+Rentler,"216 E Sycamore St, Oxford, OH 45056","Sundance Property Management, LLC",Studio,0,1,435,2,560.0,per_month,39.51537,-84.7381,https://www.rentler.com/places-for-rent/oh/oxford/216-e-sycamore-street/13792671
+Rentler,"216 E Sycamore St, Oxford, OH 45056","Sundance Property Management, LLC",Studio,0,1,365,2,560.0,per_month,39.51537,-84.7381,https://www.rentler.com/places-for-rent/oh/oxford/216-e-sycamore-street/13792670
+Rentler,"306 N Main St, Oxford, OH 45056","Sundance Property Management, LLC",Studio,0,1,365,2,3960.0,per_semester,39.51423,-84.7427,https://www.rentler.com/places-for-rent/oh/oxford/306-n-main-st/13792669
+Zillow,"712 S Poplar St, Oxford, OH 45056","Sundance Property Management, LLC",Studio,0,1,365,2,3960.0,per_semester,39.50185,-84.7413,https://www.rentler.com/places-for-rent/oh/oxford/712-s-poplar-street/13792668
+ApartmentList,"271 Reagan Pl, Oxford, OH 45056",Miami Preserve,Apartment,3,4,1550,3,1000.0,per_month,39.50627,-84.74744,https://www.apartmentlist.com/oh/oxford/miami-preserve-student-housing
+ApartmentList,"5422 College Corner Pike #220, Oxford, OH 45056",,Apartment,2,1,,2,975.0,per_month,39.52374,-84.76293,https://www.apartmentlist.com/oh/oxford/5422-college-corner-pk-apt-220
+Park Place Real Estate,"20 E Park Pl #A, Oxford, OH 45056",Park Place Real Estate,Apartment,4,5,1800,4,6000.0,per_semester,39.51104,-84.74187,https://parkplacerealestate.net/bella-place-lofts
+Park Place Real Estate,"32 1/2 W High St #A, Oxford, OH 45056",Park Place Real Estate,Apartment,3,2,1000,3,4200.0,per_semester,39.51065,-84.74356,https://parkplacerealestate.net/olivia-villas
+Park Place Real Estate,"311 S Poplar St, Oxford, OH 45056",Park Place Real Estate,Apartment,2,1,,2,3900.0,per_semester,39.50676,-84.74065,https://parkplacerealestate.net/new-england-square
+Park Place Real Estate,"112 E High St #201, Oxford, OH 45056",Park Place Real Estate,Apartment,4,2,1200,4,5250.0,per_semester,39.51074,-84.74037,https://parkplacerealestate.net/calista-tower-flats
+Park Place Real Estate,"112 E High St #302, Oxford, OH 45056",Park Place Real Estate,Apartment,4,2,1200,4,4950.0,per_semester,39.51074,-84.74037,https://parkplacerealestate.net/calista-tower-flats
+Park Place Real Estate,"15 W Church St #401, Oxford, OH 45056",Park Place Real Estate,Apartment,4,2,1218,4,5100.0,per_semester,39.5114,-84.74326,https://parkplacerealestate.net/charles-manor
+Park Place Real Estate,"15 W Church St #402, Oxford, OH 45056",Park Place Real Estate,Apartment,4,2,1218,4,5100.0,per_semester,39.5114,-84.74326,https://parkplacerealestate.net/charles-manor
+Park Place Real Estate,"15 W Church St #201, Oxford, OH 45056",Park Place Real Estate,Apartment,3,2,,3,5100.0,per_semester,39.5114,-84.74326,https://parkplacerealestate.net/charles-manor
+Park Place Real Estate,"15 W Church St #202, Oxford, OH 45056",Park Place Real Estate,Apartment,3,2,,3,5100.0,per_semester,39.5114,-84.74326,https://parkplacerealestate.net/charles-manor
+Elevate Miami,"315 N Campus Ave, Oxford, OH 45056",Elevate Miami,Apartment,1,1,500,1,1000.0,per_month,39.51418,-84.73875,https://elevatemiamiproperty.com/315-n-campus-ave/
+Elevate Miami,"305 S Locust St, Oxford, OH 45056",Elevate Miami,Apartment,2,1,800,2,3950.0,per_semester,39.50683,-84.74885,https://elevatemiamiproperty.com/south-locust/
+Oxford Real Estate,"112 W High St #5, Oxford, OH 45056",Oxford Real Estate,Apartment,1,1,,1,4600.0,per_semester,39.51068,-84.74466,https://oxre.com/rentals/112-5-w-high-st-apt-5
+Oxford Real Estate,"28 E High St #C, Oxford, OH 45056",Oxford Real Estate,Apartment,1,1,,1,4900.0,per_semester,39.51069,-84.74135,https://oxre.com/rentals/28-e-high-apt-c
+Oxford Real Estate,"26 E Walnut St #8, Oxford, OH 45056",Oxford Real Estate,Apartment,2,1,,2,3900.0,per_semester,39.50957,-84.74113,https://oxre.com/rentals/26-east-walnut-street-apt-8
+Oxford Real Estate,"23 E High St #3, Oxford, OH 45056",Oxford Real Estate,Apartment,1,1,,1,6300.0,per_semester,39.51025,-84.74153,https://oxre.com/rentals/23-e-high-st-3
+Oxford Real Estate,"205 E Vine St #9, Oxford, OH 45056",Oxford Real Estate,Apartment,2,1,,2,4000.0,per_semester,39.51336,-84.73882,https://oxre.com/rentals/205-east-vine-street-apt-9-343
