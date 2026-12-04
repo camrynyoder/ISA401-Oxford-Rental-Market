@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Tableau dashboard | [Oxford Rental Market Analysis](https://public.tableau.com/app/profile/camryn.yoder/viz/OxfordRentalMarketAnalysis/OxfordRentalStory) |
-| Technical video (YouTube) | [link] |
+| Technical video (YouTube) | [[link](https://youtu.be/z1ysPoXxmJ4?si=ytBypvNdyepqT3CX)] |
 | R Shiny Application | [Oxford Rent Check](https://lindseycarothers.shinyapps.io/oxford-rent-check/)|
 
 ## Team
