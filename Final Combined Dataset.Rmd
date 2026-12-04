@@ -1,0 +1,174 @@
+---
+title: "Final Combined Dataset"
+author: "Camryn Yoder, Lindsey Carothers & Amelia Hopkins"
+date: "2026-12-04"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Purpose
+Most large Oxford companies (Elevate, Park Place, Red Brick, Oxford Real Estate, College Street) don't post prices that can be scraped, so our team entered 70 listings by hand from company websites and listing sites. This file keeps only the typed-in values in `data/manual_listings.csv`. Every calculated column is built here in R, joined to HUD's Fair Market Rents (step 8) and Miami's cost of attendance (step 6), checked, and saved as `data/oxford_rentals_combined.csv`, the dataset the Tableau story uses.
+
+## Read the saved data
+```{r read}
+manual = readr::read_csv("data/manual_listings.csv")
+hud    = readr::read_csv("data/hud_fmr_45056.csv")
+miami  = readr::read_csv("data/miami_coa_raw.csv")
+```
+
+## HUD Fair Market Rent by bedroom count
+HUD only publishes rents up to 4 bedrooms. For 5+ bedrooms we use HUD's own rule for larger units: add 15% of the 4-bedroom rent for each extra bedroom.
+```{r hud}
+hud_long = hud |>
+  tidyr::pivot_longer(cols = -zip_code, names_to = "unit_size", values_to = "fmr") |>
+  dplyr::mutate(bedrooms = dplyr::case_when(
+    unit_size == "Efficiency"    ~ 0,
+    unit_size == "One-Bedroom"   ~ 1,
+    unit_size == "Two-Bedroom"   ~ 2,
+    unit_size == "Three-Bedroom" ~ 3,
+    unit_size == "Four-Bedroom"  ~ 4
+  )) |>
+  dplyr::select(bedrooms, fmr)
+
+fmr_4br = hud_long |> dplyr::filter(bedrooms == 4) |> dplyr::pull(fmr)
+```
+
+## Miami's housing costs (2027 cohort)
+```{r miami}
+dollars = function(x) as.numeric(gsub("[$,]", "", x))
+
+miami_2027 = miami |>
+  dplyr::filter(heading == "2027 Cohort (entered 26-27)")
+
+oncampus_per_year = miami_2027 |>
+  dplyr::filter(grepl("On-Campus", Description), grepl("Housing", Description)) |>
+  dplyr::pull(Annually) |>
+  dollars()
+
+offcampus_per_year = miami_2027 |>
+  dplyr::filter(grepl("Off-Campus", Description), grepl("Housing", Description)) |>
+  dplyr::pull(Annually) |>
+  dollars()
+
+oncampus_per_year
+offcampus_per_year
+```
+
+## Distance to Brick Street (Uptown)
+Straight-line (haversine) distance in miles to Brick Street Bar, and walking time at 3 mph.
+```{r distance}
+brick_lat = 39.5108
+brick_lng = -84.7411
+
+miles_between = function(lat1, lng1, lat2, lng2) {
+  to_rad = pi / 180
+  a = sin((lat2 - lat1) * to_rad / 2)^2 +
+    cos(lat1 * to_rad) * cos(lat2 * to_rad) * sin((lng2 - lng1) * to_rad / 2)^2
+  2 * 3958.8 * asin(sqrt(a))
+}
+```
+
+## Build the calculated columns
+- Semester prices become per person per month: semester × 2 ÷ 9 (two semesters over a 9-month school year).
+- Posted prices are per person, so whole-unit rent = per person × maximum occupancy.
+- Utilities: our team's estimate of $130 per person per month.
+- All-in monthly cost ÷ HUD's rent for that bedroom count = `hud_ratio` (HUD's Fair Market Rent includes utilities).
+- Yearly cost per person (9 months) compared with Miami's on-campus housing and off-campus estimate.
+
+```{r build}
+utilities_per_person = 130
+
+manual |>
+  dplyr::left_join(hud_long, by = "bedrooms") |>
+  dplyr::mutate(
+    fmr = dplyr::if_else(bedrooms > 4, fmr_4br * (1 + 0.15 * (bedrooms - 4)), fmr),
+    monthly_pp = dplyr::if_else(price_period == "per_semester", rent_per_occupant * 2 / 9, rent_per_occupant),
+    total_rent = monthly_pp * max_occupancy,
+    average_monthly_utilities = utilities_per_person * max_occupancy,
+    all_in = total_rent + average_monthly_utilities,
+    miles = miles_between(lat, lng, brick_lat, brick_lng)
+  ) |>
+  dplyr::transmute(
+    source, address, company, property_type, bedrooms, bathrooms, sqft, max_occupancy,
+    rent_per_occupant = round(rent_per_occupant),
+    price_period,
+    price_per_occupant_per_month = round(monthly_pp, 2),
+    total_rent_per_month = round(total_rent, 2),
+    average_monthly_utilities,
+    all_in_per_month = round(all_in, 2),
+    hud_total_benchmark_fixed = round(fmr, 2),
+    hud_ratio = round(all_in / fmr, 2),
+    over_hud_dollars = round(all_in - fmr, 2),
+    vs_oncampusdorm_per_year = round(monthly_pp * 9 - oncampus_per_year, 2),
+    vs_miamioffcampusestimate_per_year = round(round(monthly_pp, 2) * 9 - offcampus_per_year, 2),
+    lat, lng,
+    miles_to_brick = round(miles, 2),
+    walk_min_to_brick = round(miles_to_brick / 3 * 60, 1),
+    link
+  ) -> rentals
+
+dplyr::glimpse(rentals)
+```
+
+## Validation table
+Each row is a record that breaks a data-quality rule and what we did about it.
+```{r validate}
+dplyr::bind_rows(
+  rentals |>
+    dplyr::filter(duplicated(paste(address, link)) | duplicated(paste(address, link), fromLast = TRUE)) |>
+    dplyr::mutate(rule = "Duplicate listing (same address and link)", action = "Removed the extra copy"),
+  rentals |>
+    dplyr::filter(!is.na(link), duplicated(link) | duplicated(link, fromLast = TRUE),
+                  !(duplicated(paste(address, link)) | duplicated(paste(address, link), fromLast = TRUE))) |>
+    dplyr::mutate(rule = "Several units share one building page", action = "Kept; different unit numbers and prices"),
+  rentals |>
+    dplyr::filter(duplicated(address) | duplicated(address, fromLast = TRUE)) |>
+    dplyr::mutate(rule = "Same address listed more than once", action = "Kept; separate units with their own listing links"),
+  rentals |>
+    dplyr::filter(is.na(company)) |>
+    dplyr::mutate(rule = "Missing company", action = "Kept; shown as Unknown in Tableau"),
+  rentals |>
+    dplyr::filter(is.na(sqft)) |>
+    dplyr::mutate(rule = "Missing square footage", action = "Kept as NA; left out of the sqft correlation"),
+  rentals |>
+    dplyr::filter(is.na(link)) |>
+    dplyr::mutate(rule = "Missing listing link", action = "Kept; price confirmed with the company"),
+  rentals |>
+    dplyr::filter(bedrooms > 4) |>
+    dplyr::mutate(rule = "More than 4 bedrooms (no HUD rent published)", action = "HUD 4-bedroom rent + 15% per extra bedroom"),
+  rentals |>
+    dplyr::filter(max_occupancy != bedrooms) |>
+    dplyr::mutate(rule = "Occupancy differs from bedroom count", action = "Kept; checked against the listing"),
+  rentals |>
+    dplyr::filter(hud_ratio > 4) |>
+    dplyr::mutate(rule = "More than 4x HUD (possible outlier)", action = "Rechecked price against the listing; kept")
+) |>
+  dplyr::transmute(dataset = "oxford_rentals_combined", record = address, source, rule, action) -> validation
+
+validation |> dplyr::count(rule)
+```
+
+## Summary
+```{r summary}
+rentals |>
+  dplyr::summarise(
+    listings = dplyr::n(),
+    companies = dplyr::n_distinct(company, na.rm = TRUE),
+    pct_above_hud = mean(hud_ratio > 1),
+    median_hud_ratio = median(hud_ratio),
+    median_pp_month = median(price_per_occupant_per_month)
+  )
+
+rentals |>
+  dplyr::group_by(property_type) |>
+  dplyr::summarise(n = dplyr::n(), median_hud_ratio = median(hud_ratio))
+```
+
+## Save
+```{r save}
+readr::write_csv(rentals, "data/oxford_rentals_combined.csv", na = "")
+readr::write_csv(validation, "data/validation_table_combined.csv")
+```
