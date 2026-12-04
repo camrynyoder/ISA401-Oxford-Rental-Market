@@ -56,7 +56,7 @@ Sites that blocked scraping (403/429): apartments.com, apartmentfinder.com, home
 | 9 | `LLM Extract.Rmd` | llm_fields.csv |
 | 10 | `Validate.Rmd` | listings_joined.csv, validation_table.csv |
 | 11 | `Final Project Final.Rmd` | redbrick_summary.csv |
-| 12 | Hand-entered listings (Google Sheet, Houses + Apartments tabs) | oxford_rentals_combined.csv (final dataset used in Tableau) |
+| 12 | `Final Combined Dataset.Rmd` (reads the hand-entered `manual_listings.csv`) | oxford_rentals_combined.csv (final dataset used in Tableau), validation_table_combined.csv |
 
 ## How to Reproduce
 
@@ -97,7 +97,7 @@ Most large Oxford companies (Elevate, Park Place, Red Brick, Oxford Real Estate,
 | `lat`, `lng` | Coordinates (U.S. Census geocoder or listing site) |
 | `miles_to_brick`, `walk_min_to_brick` | Straight-line (haversine) distance to Brick Street Bar (39.5108, −84.7411) and walking time at 3 mph |
 
-Steps 1–11 are the scraping and cleaning pipeline. Most large Oxford companies don't post prices that can be scraped, so the final analysis and Tableau dashboard use the hand-entered `data/oxford_rentals_combined.csv`.
+Steps 1–11 are the scraping and cleaning pipeline. Most large Oxford companies don't post prices that can be scraped, so we entered the final listings by hand in `data/manual_listings.csv`; step 12 turns them into `data/oxford_rentals_combined.csv`, which the Tableau dashboard uses.
 
 ## Data Issues and How We Handled Them
 
@@ -112,7 +112,7 @@ Steps 1–11 are the scraping and cleaning pipeline. Most large Oxford companies
 
 ## Validation Rules
 
-`Validate.Rmd` checked the scraped listings (steps 1–10) and writes `data/validation_table.csv`. For the final hand-entered dataset, we recomputed the HUD benchmark, ratio and distance columns in code and fixed the rows that didn't match.
+`Validate.Rmd` checked the scraped listings (steps 1–10) and writes `data/validation_table.csv`. For the final hand-entered dataset, `Final Combined Dataset.Rmd` builds every calculated column (per-person monthly price, utilities, HUD benchmark and ratio, Miami cost comparisons, distance to Uptown) from the typed-in values in `data/manual_listings.csv`, and writes the problems it finds (missing values, 5+ bedroom units, outliers, shared addresses) to `data/validation_table_combined.csv`.
 
 1. Duplicate listings across sites (same address)
 2. Listings with no details ("Contact for details")
