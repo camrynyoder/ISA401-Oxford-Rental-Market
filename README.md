@@ -12,9 +12,9 @@
 
 | Member | Role |
 |---|---|
-| Camryn Yoder (https://camrynyoder.github.io/portfolio/) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
-| Lindsey Carothers (https://carothlj-source.github.io/portfolio/) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
-| Amelia Hopkins (https://ameliahopkins.github.io/portfolio/) | Data pipeline: web scraping, HUD API, City of Oxford PDF extraction, LLM extraction, combining, validation, final dataset |
+| Camryn Yoder (https://camrynyoder.github.io/portfolio/) | R data pipeline (scraping, HUD API, PDF and LLM extraction, validation), Tableau story, manual data entry |
+| Lindsey Carothers (https://carothlj-source.github.io/portfolio/) | R Shiny Rent Check app, slides, technical video, manual data entry |
+| Amelia Hopkins (https://ameliahopkins.github.io/portfolio/) | Report, slides, technical video, manual data entry |
 
 ## Research Question
 
